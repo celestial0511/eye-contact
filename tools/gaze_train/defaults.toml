@@ -1,0 +1,44 @@
+# gated-repair-v2 离线训练脚本默认配置（tools/gaze_train）。
+# 本文件只影响离线训练工具，不参与线上后端配置。
+
+schema = 1
+device = "xpu:0"
+seed = 17
+
+[model]
+version = "gated-repair-v2"
+preprocess = "roi-v1"
+stem_channels = 32
+encoder_channels = [48, 96]
+residual_scale = 0.25
+gate_threshold = 0.3
+
+[roi]
+width = 96
+height = 48
+context = 0.25
+edge_fade = 0.08
+
+[baseline]
+min_confidence = 0.35
+max_shift_ratio = 0.5
+strength = 1.0
+
+[loss]
+roi_weight = 1.0
+edge_weight = 0.2
+gate_weight = 1.0
+keep_weight = 0.05
+
+[train]
+batch_size = 8
+num_workers = 0
+max_epochs = 60
+early_stop_patience = 15
+learning_rate = 0.001
+weight_decay = 0.0001
+adam_foreach = false
+adam_fused = false
+
+[data]
+subjects = 10

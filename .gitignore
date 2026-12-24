@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# Environments and local secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Build and test artifacts
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+compat-report*.json
+release-audit*.json
+
+# Local outputs and private workspace (never commit adapters, configs, data or reports)
+out/
+outputs/
+*.local.*
+local/
+
+# Model, dataset and media artifacts
+*.onnx
+*.task
+*.tflite
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npy
+*.npz
+*.safetensors
+*.db
+*.sqlite
+*.sqlite3
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.gif
+*.webp
+*.mp4
+*.mov
+*.avi
+*.mkv

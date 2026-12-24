@@ -1,0 +1,20 @@
+# Default configuration for eye-contact.
+# Relative paths are resolved from this file's directory.
+
+[app]
+backend = "builtin"
+default_strength = 1.0
+resource_dir = "../models"
+
+[service]
+# Loopback only by default; change deliberately if you need remote access.
+host = "127.0.0.1"
+port = 8000
+max_upload_bytes = 10485760
+
+[backends.builtin]
+factory = "eye_contact.backends.builtin:BuiltinBackend"
+
+[backends.builtin.options]
+min_confidence = 0.35
+max_shift_ratio = 0.5

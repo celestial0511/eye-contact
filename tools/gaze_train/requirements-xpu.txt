@@ -1,0 +1,7 @@
+# 仅用于独立的 PyTorch XPU 训练环境，不进入默认安装依赖。
+# 使用单一官方 PyTorch XPU 索引（--index-url，不叠加 PyPI 或第三方源）；
+# 固定 +xpu 轮子，避免误装 CPU/CUDA 构建。
+# 用法见 docs/training.md：
+#   python -m pip install -r tools/gaze_train/requirements-xpu.txt
+--index-url https://download.pytorch.org/whl/xpu
+torch==2.11.0+xpu

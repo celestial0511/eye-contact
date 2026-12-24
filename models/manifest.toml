@@ -1,0 +1,25 @@
+schema = 1
+description = "Resource manifest. No third-party model weights or vendor files are bundled."
+policy = "The builtin backend uses only in-repo heuristic code. Optional external backends resolve their own licensed resources under app.resource_dir; the framework never downloads or redistributes them."
+
+[[resources]]
+id = "builtin-heuristic-v1"
+role = "lightweight face/iris detector and geometric correction"
+kind = "source-algorithm"
+location = "../src/eye_contact/detector.py, ../src/eye_contact/geometry.py"
+redistributed = true
+weights = false
+license = "MIT"
+version = "0.1.0"
+checksum = "not-applicable-no-binary-weights"
+
+[[resources]]
+id = "external-backend-slot"
+role = "user-supplied licensed model or service (optional, not included)"
+kind = "external"
+location = "app.resource_dir (configured by the user)"
+redistributed = false
+weights = false
+license = "user must supply and verify"
+version = "unspecified"
+checksum = "user supplied"

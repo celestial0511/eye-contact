@@ -1,0 +1,23 @@
+# Run from the project root (or pass this file via --config):
+#   eye-contact serve --config examples/custom_backend/config.toml
+
+[app]
+backend = "marker"
+default_strength = 0.8
+resource_dir = "../../models"
+
+[service]
+host = "127.0.0.1"
+port = 8081
+max_upload_bytes = 10485760
+
+[backends.builtin]
+factory = "eye_contact.backends.builtin:BuiltinBackend"
+
+[backends.marker]
+factory = "examples.custom_backend.backend:MarkerBackend"
+extra_sys_path = ["../.."]
+
+[backends.marker.options]
+marker_color = [255, 0, 255]
+marker_size = 4
